@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portofolio proyek UI/UX kelompok untuk solusi digital di bidang industri dan pendidikan."
+    />
+    <title>Portofolio UI/UX Kelompok</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --accent: #0070f3;
+        --accent-dark: #0059c7;
+        --ink: #0a0a0a;
+        --muted: #666b73;
+        --line: #e7e9ec;
+        --surface: #f7f9fc;
+        --radius: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: "Geist", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .container {
+        width: min(1160px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      .hero {
+        padding: 112px 0 88px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 22px;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 24px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+      }
+
+      h1 {
+        max-width: 840px;
+        margin: 0;
+        font-size: clamp(44px, 7vw, 76px);
+        line-height: 1.02;
+        letter-spacing: -0.055em;
+      }
+
+      .hero-description {
+        max-width: 660px;
+        margin: 28px 0 0;
+        color: var(--muted);
+        font-size: 19px;
+        line-height: 1.7;
+      }
+
+      section {
+        padding: 88px 0;
+      }
+
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 32px;
+        margin-bottom: 36px;
+      }
+
+      .section-label {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 42px);
+        letter-spacing: -0.035em;
+      }
+
+      .section-note {
+        max-width: 420px;
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .members {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .member-card {
+        min-width: 0;
+        padding: 28px 22px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+      }
+
+      .member-photo {
+        display: grid;
+        width: 72px;
+        height: 72px;
+        margin-bottom: 24px;
+        place-items: center;
+        overflow: hidden;
+        border: 1px solid #d9e6f8;
+        border-radius: 50%;
+        background: #edf5ff;
+        color: var(--accent);
+      }
+
+      .member-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .member-card h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+        letter-spacing: -0.02em;
+      }
+
+      .nim {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .role {
+        display: inline-block;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #edf5ff;
+        color: var(--accent-dark);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .products-section {
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+      }
+
+      .products {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .product-card {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: #fff;
+      }
+
+      .mockup {
+        position: relative;
+        display: grid;
+        min-height: 300px;
+        padding: 42px;
+        place-items: center;
+        overflow: hidden;
+        background: #eaf3ff;
+      }
+
+      .product-card:nth-child(2) .mockup {
+        background: #eef8f3;
+      }
+
+      .mockup img {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .mockup::before,
+      .mockup::after {
+        position: absolute;
+        border-radius: 50%;
+        content: "";
+      }
+
+      .mockup::before {
+        top: -70px;
+        right: -50px;
+        width: 220px;
+        height: 220px;
+        background: rgb(0 112 243 / 9%);
+      }
+
+      .mockup::after {
+        bottom: -75px;
+        left: -55px;
+        width: 190px;
+        height: 190px;
+        border: 1px solid rgb(0 112 243 / 18%);
+      }
+
+      .product-content {
+        display: flex;
+        min-height: 280px;
+        flex: 1;
+        flex-direction: column;
+        padding: 32px;
+      }
+
+      .product-type {
+        margin: 0 0 12px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .product-content h3 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.03em;
+      }
+
+      .product-description {
+        margin: 14px 0 28px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .button {
+        display: inline-flex;
+        width: fit-content;
+        align-items: center;
+        gap: 10px;
+        margin-top: auto;
+        padding: 12px 16px;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          background 160ms ease,
+          transform 160ms ease;
+      }
+
+      .button:hover {
+        background: var(--accent-dark);
+        transform: translateY(-1px);
+      }
+
+      .button:focus-visible {
+        outline: 3px solid rgb(0 112 243 / 30%);
+        outline-offset: 3px;
+      }
+
+      .button span {
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      footer {
+        padding: 32px 0;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .members {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .mockup {
+          min-height: 250px;
+          padding: 28px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(100% - 32px, 1160px);
+        }
+
+        .hero {
+          padding: 76px 0 64px;
+        }
+
+        h1 {
+          font-size: clamp(40px, 13vw, 58px);
+        }
+
+        .hero-description {
+          font-size: 17px;
+        }
+
+        section {
+          padding: 64px 0;
+        }
+
+        .section-heading {
+          align-items: start;
+          flex-direction: column;
+          margin-bottom: 28px;
+        }
+
+        .members,
+        .products {
+          grid-template-columns: 1fr;
+        }
+
+        .member-card {
+          display: grid;
+          grid-template-columns: 72px 1fr;
+          column-gap: 18px;
+        }
+
+        .member-photo {
+          grid-row: 1 / 4;
+          margin: 0;
+        }
+
+        .product-content {
+          min-height: 0;
+          padding: 26px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow">Proyek UI/UX Kelompok</p>
+        <h1>Dua solusi digital, untuk industri dan pendidikan</h1>
+        <p class="hero-description">
+          Kami merancang dua pengalaman digital yang menjawab kebutuhan nyata:
+          membantu proses kerja di industri dan mendukung pengalaman belajar
+          yang lebih baik di bidang pendidikan.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section aria-labelledby="tim-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Tim kami</p>
+              <h2 id="tim-title">Empat sudut pandang, satu tujuan</h2>
+            </div>
+            <p class="section-note">
+              Tim multidisiplin yang berkolaborasi dari proses riset hingga
+              penyusunan solusi.
+            </p>
+          </div>
+
+          <div class="members">
+            <article class="member-card">
+              <div class="member-photo">
+                <img src="foto/anggota-1.jpg" alt="Foto anggota 1" onerror="this.remove()">
+              </div>
+              <h3>[Nama 1]</h3>
+              <p class="nim">[NIM 1]</p>
+              <span class="role">[Peran]</span>
+            </article>
+
+            <article class="member-card">
+              <div class="member-photo">
+                <img src="foto/anggota-2.jpg" alt="Foto anggota 2" onerror="this.remove()">
+              </div>
+              <h3>[Nama 2]</h3>
+              <p class="nim">[NIM 2]</p>
+              <span class="role">[Peran]</span>
+            </article>
+
+            <article class="member-card">
+              <div class="member-photo">
+                <img src="foto/anggota-3.jpg" alt="Foto anggota 3" onerror="this.remove()">
+              </div>
+              <h3>[Nama 3]</h3>
+              <p class="nim">[NIM 3]</p>
+              <span class="role">[Peran]</span>
+            </article>
+
+            <article class="member-card">
+              <div class="member-photo">
+                <img src="foto/anggota-4.jpg" alt="Foto anggota 4" onerror="this.remove()">
+              </div>
+              <h3>[Nama 4]</h3>
+              <p class="nim">[NIM 4]</p>
+              <span class="role">[Peran]</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="products-section" aria-labelledby="produk-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Karya pilihan</p>
+              <h2 id="produk-title">Dua produk, dua konteks</h2>
+            </div>
+            <p class="section-note">
+              Setiap produk dikembangkan melalui proses desain yang berpusat
+              pada kebutuhan pengguna.
+            </p>
+          </div>
+
+          <div class="products">
+            <article class="product-card">
+              <div class="mockup">
+                <img src="foto/produk-industri.jpg" alt="Produk industri" onerror="this.remove()">
+              </div>
+              <div class="product-content">
+                <p class="product-type">Industri</p>
+                <h3>Solusi digital untuk industri</h3>
+                <p class="product-description">
+                  Pengalaman digital yang dirancang untuk menyederhanakan alur
+                  kerja dan membantu pengguna menyelesaikan tugas dengan lebih
+                  jelas dan efisien.
+                </p>
+                <a class="button" href="industri/index.html">
+                  Baca portofolio <span>→</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="product-card">
+              <div class="mockup">
+                <img src="foto/produk-pendidikan.jpg" alt="Produk pendidikan" onerror="this.remove()">
+              </div>
+              <div class="product-content">
+                <p class="product-type">Pendidikan</p>
+                <h3>Solusi digital untuk pendidikan</h3>
+                <p class="product-description">
+                  Pengalaman belajar yang disusun agar informasi lebih mudah
+                  dipahami, diakses, dan digunakan oleh pengguna dalam kegiatan
+                  pendidikan.
+                </p>
+                <a class="button" href="pendidikan/index.html">
+                  Baca portofolio <span>→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">Proyek UI/UX Kelompok</div>
+    </footer>
+  </body>
+</html>
